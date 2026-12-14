@@ -1,0 +1,3 @@
+{"name":"island-frontier","version":"1.0.0","description":"Island Frontier: Survive the Wild — offline 3D island survival game (WebView/Android)","private":true,"license":"UNLICENSED","author":"Hamid Yarali",
+ "scripts":{"build":"esbuild src/main.js --bundle --minify --target=chrome61 --format=iife --legal-comments=none --outfile=www/game.js","test":"python3 tests/run_tests.py"},
+ "devDependencies":{"esbuild":"0.24.2"}}

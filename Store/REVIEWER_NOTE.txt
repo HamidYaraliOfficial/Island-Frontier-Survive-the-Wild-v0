@@ -1,0 +1,17 @@
+یادداشت برای بررسی‌کنندهٔ کافه‌بازار
+• نام فارسی: مرز بقا — نام انگلیسی: Island Frontier
+• نام بسته: com.hamidyarali.islandfrontier — نسخه 1.0.0 — versionCode 10000
+• امضا: با کلید ریلیز اختصاصی (RSA 4096، v1+v2+v3)، نه کلید دیباگ.
+• مجوزها: هیچ. اینترنت لازم نیست و برنامه هیچ داده‌ای جمع نمی‌کند.
+• کاملاً آفلاین؛ بدون تبلیغ و بدون خرید درون‌برنامه‌ای.
+• تمام مدل‌ها، صداها و کدها اورجینال و ساخته‌شده توسط سازنده هستند. فونت DejaVu Sans با مجوز آزاد.
+• تست سریع: «بازی جدید» ← اسلات ۱ ← با جوی‌استیک چپ حرکت کن ← نزدیک شاخه‌ها دکمهٔ نارنجی را بزن (برداشتن) ← منوی «ساخت» ← «تبر سنگی».
+• خشونت: شکار حیوانات بدون صحنهٔ خونین (فانتزی ملایم). رده‌بندی سنی را سازنده انتخاب می‌کند.
+
+Note for the store reviewer
+• Names: مرز بقا / Island Frontier; package com.hamidyarali.islandfrontier; version 1.0.0 (versionCode 10000)
+• Signed with a dedicated release key (RSA 4096, v1+v2+v3), not the debug key.
+• Permissions: none. No internet needed, no data collected. Fully offline; no ads, no in-app purchases.
+• All models, sounds and code are original (procedurally generated). Font: DejaVu Sans (free license).
+• Quick test: New Game > slot 1 > move with the left joystick > press the orange button near branches (pick up) > Build/Craft menu > Stone Axe.
+• Content: hunting animals without blood/gore (mild fantasy violence). The developer chooses the age rating.

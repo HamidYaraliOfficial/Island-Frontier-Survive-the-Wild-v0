@@ -1,0 +1,58 @@
+plugins { id 'com.android.application' }
+
+// Version comes from ../../package.json:  versionCode = major*10000 + minor*100 + patch
+def pkg = new groovy.json.JsonSlurper().parse(file('../../package.json'))
+def v = pkg.version.tokenize('.').collect { it.toInteger() }
+
+// Release signing: keystore.properties (local) or env vars (CI). There is NO fallback to the debug key.
+def ksProps = new Properties()
+def ksFile = rootProject.file('keystore.properties')
+if (ksFile.exists()) ksFile.withInputStream { ksProps.load(it) }
+def ks = { String k, String env -> System.getenv(env) ?: ksProps.getProperty(k) }
+def hasKey = ks('storeFile', 'ANDROID_KEYSTORE_FILE') && ks('storePassword', 'ANDROID_KEYSTORE_PASSWORD') && ks('keyAlias', 'ANDROID_KEY_ALIAS') && ks('keyPassword', 'ANDROID_KEY_PASSWORD')
+
+android {
+    namespace 'com.hamidyarali.islandfrontier'
+    compileSdk 34
+    defaultConfig {
+        applicationId 'com.hamidyarali.islandfrontier'
+        minSdk 24
+        targetSdk 34
+        versionCode v[0] * 10000 + v[1] * 100 + v[2]
+        versionName pkg.version
+    }
+    signingConfigs {
+        if (hasKey) {
+            release {
+                storeFile file(ks('storeFile', 'ANDROID_KEYSTORE_FILE'))
+                storePassword ks('storePassword', 'ANDROID_KEYSTORE_PASSWORD')
+                keyAlias ks('keyAlias', 'ANDROID_KEY_ALIAS')
+                keyPassword ks('keyPassword', 'ANDROID_KEY_PASSWORD')
+                enableV1Signing true; enableV2Signing true; enableV3Signing true
+            }
+        }
+    }
+    buildTypes {
+        release {
+            minifyEnabled false
+            debuggable false
+            if (hasKey) signingConfig signingConfigs.release
+        }
+    }
+    sourceSets { main { assets.srcDir layout.buildDirectory.dir('webAssets') } }
+    compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
+    packaging { jniLibs { useLegacyPackaging false } }
+}
+
+// Copy the web build (../../www) into assets/www, and refuse to build if game.js was not bundled.
+tasks.register('copyWeb', Copy) {
+    doFirst { if (!file('../../www/game.js').exists()) throw new GradleException('www/game.js missing - run "npm install && npm run build" first') }
+    from('../../www') { exclude '**/*.map' }
+    into layout.buildDirectory.dir('webAssets/www')
+}
+preBuild.dependsOn 'copyWeb'
+
+gradle.taskGraph.whenReady { graph ->
+    if (!hasKey && (graph.hasTask(':app:assembleRelease') || graph.hasTask(':app:bundleRelease')))
+        throw new GradleException('Release keystore is not configured (keystore.properties or ANDROID_KEYSTORE_* env). Refusing to build a release without a real key - debug-signed APKs are rejected by Cafe Bazaar.')
+}

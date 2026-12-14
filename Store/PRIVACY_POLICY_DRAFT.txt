@@ -1,0 +1,7 @@
+Privacy policy (draft) — Island Frontier / مرز بقا
+Island Frontier does not collect, store on a server, share or sell any personal data. The app requests no Android permissions and has no internet access.
+Game progress and settings are stored only on your device (WebView localStorage) and are removed when you uninstall the app.
+There are no ads, analytics, accounts or in-app purchases.
+Contact: Hamid Yarali (add your support e-mail here).
+
+سیاست حریم خصوصی (پیش‌نویس): «مرز بقا» هیچ داده‌ای از شما جمع‌آوری یا ارسال نمی‌کند، مجوزی نمی‌خواهد و به اینترنت دسترسی ندارد. پیشرفت بازی فقط روی گوشی ذخیره می‌شود و با حذف برنامه پاک می‌شود. تبلیغ، حساب کاربری و خرید درون‌برنامه‌ای وجود ندارد.
