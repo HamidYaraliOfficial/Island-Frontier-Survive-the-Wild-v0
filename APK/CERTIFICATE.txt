@@ -1,0 +1,5 @@
+Signing certificate of both APKs (release key, NOT the Android debug key)
+Subject : CN=Hamid Yarali, OU=Island Frontier, O=Hamid Yarali
+Key     : RSA 4096, valid until 2056-12-03
+SHA-256 : 91:52:8D:EF:82:44:88:FA:68:41:14:F1:69:51:15:E3:5A:2B:A5:37:A6:5A:2B:8E:40:FD:A6:1F:D4:89:DA:05
+Schemes : v1 (JAR) + v2 (APK Signature Scheme v2). v3 is NOT included (not needed for minSdk 24).

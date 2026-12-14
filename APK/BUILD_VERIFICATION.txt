@@ -1,0 +1,126 @@
+== IslandFrontier-1.0.0-release.apk ==
+OK   zip: CRC of all entries
+OK   zip: has manifest, dex, META-INF signature files
+OK   zip: stored entries 4-byte aligned
+OK   zip: resources.arsc is stored (uncompressed)
+OK   v1: jarsigner verifies the JAR signature
+OK   v2: signing block magic
+OK   v2: block size fields match
+OK   v2: scheme block present
+OK   v2: recomputed APK digest equals signed digest (algo 0x103)
+OK   v2: RSA-SHA256 signature verifies
+OK   cert: owner is the release key (not Android Debug)
+     cert subject: CN=Hamid Yarali,OU=Island Frontier,O=Hamid Yarali | key bits: 4096 | valid until 2056-12-03 | SHA-256 91528def824488fa684114f1695115e35a2ba537a65a2b8e40fda61fd489da05
+OK   dex: magic/size/checksum/sha1
+OK   dex: header size/endian
+OK   dex: strings sorted & unique
+OK   dex: type_ids sorted by string idx
+OK   dex: method_ids sorted (class,name,proto)
+OK   dex: field_ids sorted
+OK   dex: proto_ids sorted by return type
+OK   dex: map list offsets ascending & in file
+OK   dex: class_data counts (0 static, 2 inst fields, 1 direct, 5 virtual methods)
+     DEX disassembly (for review):
+       method Lcom/hamidyarali/islandfrontier/MainActivity;-><init>/0  regs=1 ins=1 outs=1
+         0000: invoke-direct {v0} Landroid/app/Activity;-><init>/0
+         0003: return-void 
+       method Lcom/hamidyarali/islandfrontier/MainActivity;->exit/0  regs=1 ins=1 outs=1
+         0000: invoke-virtual {v0} Landroid/app/Activity;->finish/0
+         0003: return-void 
+       method Lcom/hamidyarali/islandfrontier/MainActivity;->onBackPressed/0  regs=9 ins=1 outs=2
+         0000: invoke-static {} Ljava/lang/System;->currentTimeMillis/0
+         0003: move-result-wide v0
+         0004: iget-wide v2, v8, field#0(t)
+         0006: sub-long v4, v0, v2
+         0008: const-wide/16 v6, #500
+         000a: cmp-long v4, v4, v6
+         000c: if-gez v4, +6
+         000e: invoke-virtual {v8} Landroid/app/Activity;->finish/0
+         0011: return-void 
+         0012: iput-wide v0, v8, field#0(t)
+         0014: iget-object v2, v8, field#1(w)
+         0016: const-string v3, "javascript:void(window.__ic&&window.__ic.back&&w"
+         0018: invoke-virtual {v2,v3} Landroid/webkit/WebView;->loadUrl/1
+         001b: return-void 
+       method Lcom/hamidyarali/islandfrontier/MainActivity;->onCreate/1  regs=7 ins=2 outs=3
+         0000: invoke-super {v5,v6} Landroid/app/Activity;->onCreate/1
+         0003: const/4 v0, #1
+         0004: invoke-virtual {v5,v0} Landroid/app/Activity;->requestWindowFeature/1
+         0007: invoke-virtual {v5} Landroid/app/Activity;->getWindow/0
+         000a: move-result-object v0
+         000b: const/16 v1, #1152
+         000d: invoke-virtual {v0,v1} Landroid/view/Window;->addFlags/1
+         0010: invoke-virtual {v0} Landroid/view/Window;->getDecorView/0
+         0013: move-result-object v0
+         0014: const/16 v1, #5894
+         0016: invoke-virtual {v0,v1} Landroid/view/View;->setSystemUiVisibility/1
+         0019: new-instance v0, Landroid/webkit/WebView;
+         001b: invoke-direct {v0,v5} Landroid/webkit/WebView;-><init>/1
+         001e: iput-object v0, v5, field#1(w)
+         0020: invoke-virtual {v0} Landroid/webkit/WebView;->getSettings/0
+         0023: move-result-object v1
+         0024: const/4 v2, #1
+         0025: invoke-virtual {v1,v2} Landroid/webkit/WebSettings;->setJavaScriptEnabled/1
+         0028: invoke-virtual {v1,v2} Landroid/webkit/WebSettings;->setDomStorageEnabled/1
+         002b: const/4 v3, #0
+         002c: invoke-virtual {v1,v3} Landroid/webkit/WebSettings;->setMediaPlaybackRequiresUserGesture/1
+         002f: const v3, #0xff0b1a24
+         0032: invoke-virtual {v0,v3} Landroid/webkit/WebView;->setBackgroundColor/1
+         0035: const-string v4, "AndroidBridge"
+         0037: invoke-virtual {v0,v5,v4} Landroid/webkit/WebView;->addJavascriptInterface/2
+         003a: invoke-virtual {v5,v0} Landroid/app/Activity;->setContentView/1
+         003d: const-string v4, "file:///android_asset/www/index.html"
+         003f: invoke-virtual {v0,v4} Landroid/webkit/WebView;->loadUrl/1
+         0042: return-void 
+       method Lcom/hamidyarali/islandfrontier/MainActivity;->onPause/0  regs=3 ins=1 outs=2
+         0000: iget-object v0, v2, field#1(w)
+         0002: const-string v1, "javascript:void(function(){try{window.dispatchEv"
+         0004: invoke-virtual {v0,v1} Landroid/webkit/WebView;->loadUrl/1
+         0007: invoke-virtual {v0} Landroid/webkit/WebView;->onPause/0
+         000a: invoke-super {v2} Landroid/app/Activity;->onPause/0
+         000d: return-void 
+       method Lcom/hamidyarali/islandfrontier/MainActivity;->onResume/0  regs=2 ins=1 outs=1
+         0000: invoke-super {v1} Landroid/app/Activity;->onResume/0
+         0003: iget-object v0, v1, field#1(w)
+         0005: invoke-virtual {v0} Landroid/webkit/WebView;->onResume/0
+         0008: return-void 
+OK   dex: all 6 code items decode to exact length, branch targets on instruction boundaries, indices/registers in range
+     AndroidManifest.xml (decoded):
+     <manifest package=com.hamidyarali.islandfrontier versionCode=10000 versionName=1.0.0>
+       <uses-sdk minSdkVersion=24 targetSdkVersion=34>
+       <application label=@0x7f010000 icon=@0x7f020000 allowBackup=False hardwareAccelerated=True supportsRtl=True extractNativeLibs=False usesCleartextTraffic=False roundIcon=@0x7f020000>
+         <activity name=com.hamidyarali.islandfrontier.MainActivity exported=True launchMode=2 screenOrientation=6 configChanges=0x3fb4 windowSoftInputMode=0x10>
+           <intent-filter >
+             <action name=android.intent.action.MAIN>
+             <category name=android.intent.category.LAUNCHER>
+OK   axml: attributes ordered by resource id (required by Android)
+OK   arsc: header/size/package count
+     arsc package: id=0x7f name=com.hamidyarali.islandfrontier
+     type 1 entry(key 0) config lang=b'\x00\x00' -> Island Frontier
+     type 1 entry(key 0) config lang=b'fa' -> مرز بقا
+     type 2 entry(key 1) config lang=b'\x00\x00' -> res/mipmap/ic_launcher.png
+RESULT: ALL CHECKS PASSED
+
+== IslandFrontier-1.0.0-release-plain.apk ==
+OK   zip: CRC of all entries
+OK   zip: has manifest, dex, META-INF signature files
+OK   zip: stored entries 4-byte aligned
+OK   v1: jarsigner verifies the JAR signature
+OK   v2: signing block magic
+OK   v2: block size fields match
+OK   v2: scheme block present
+OK   v2: recomputed APK digest equals signed digest (algo 0x103)
+OK   v2: RSA-SHA256 signature verifies
+OK   cert: owner is the release key (not Android Debug)
+OK   dex: magic/size/checksum/sha1
+OK   dex: header size/endian
+OK   dex: strings sorted & unique
+OK   dex: type_ids sorted by string idx
+OK   dex: method_ids sorted (class,name,proto)
+OK   dex: field_ids sorted
+OK   dex: proto_ids sorted by return type
+OK   dex: map list offsets ascending & in file
+OK   dex: class_data counts (0 static, 2 inst fields, 1 direct, 5 virtual methods)
+OK   dex: all 6 code items decode to exact length, branch targets on instruction boundaries, indices/registers in range
+OK   axml: attributes ordered by resource id (required by Android)
+RESULT: ALL CHECKS PASSED
